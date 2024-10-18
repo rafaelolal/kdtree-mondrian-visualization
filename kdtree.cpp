@@ -27,7 +27,12 @@ void build_kdtree(const vector<point>& points, kdtree* tree) {
 node* build_kdtree_rec(vector<point>& points, vector<point>& other_points,
                        int cut_type) {
 
-  assert(points.size() == other_points.size());
+  if (points.size() != other_points.size()) {
+    printf("points.size() != other_points.size() in build_kdtree_rec\n");
+    printf("This is caused by overlapping points. Your `N` is probably too big "
+           "or the initializer algorithm is bad!\n");
+    exit(1);
+  };
 
   if (points.empty())
     return nullptr;

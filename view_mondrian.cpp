@@ -200,7 +200,7 @@ void keypress(unsigned char key, int x, int y) {
     SHOW_COORDINATES = !SHOW_COORDINATES;
     break;
 
-  case 'y':
+  case 'u':
     TRANSPARENT = !TRANSPARENT;
     break;
 
@@ -267,8 +267,9 @@ void draw_points(vector<point> points) {
     // write coordinates on a slight offset of 2
     if (SHOW_COORDINATES) {
       glRasterPos2f(points[i].x + 1, points[i].y + 1);
-      string coord =
-          "(" + to_string(points[i].x) + "," + to_string(points[i].y) + ")";
+      // converted to int because it is less cluttered than having the decimals
+      string coord = "(" + to_string((int)points[i].x) + "," +
+                     to_string((int)points[i].y) + ")";
       for (char c : coord) {
         glutBitmapCharacter(GLUT_BITMAP_HELVETICA_10, c);
       }
