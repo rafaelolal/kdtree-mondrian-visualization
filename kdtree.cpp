@@ -41,13 +41,6 @@ node* build_kdtree_rec(vector<point>& points, vector<point>& other_points,
     return create_node(points[0], LEAF);
   }
 
-  if (points.size() == 2) {
-    node* root = create_node(points[0], cut_type);
-    root->left = create_node(points[0], LEAF);
-    root->right = create_node(points[1], LEAF);
-    return root;
-  }
-
   size_t median = (points.size() - 1) / 2;
   vector<point> p1(points.begin(), points.begin() + median + 1);
   vector<point> p2(points.begin() + median + 1, points.end());
