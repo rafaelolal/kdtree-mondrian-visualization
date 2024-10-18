@@ -37,8 +37,12 @@ void build_kdtree(const vector<point>& points, kdtree* tree);
  * Builds a kdtree from the given points recursively, maintaining them in sorted
  * order
  * Returns the root of the kdtree
+ *
+ * I found a clever way to make the code look cleaner by swapping the order in
+ * which the x-sorted and y-sorted points are passed in at every call. The code
+ * might look a bit unfamiliar first, but I believe it is a good design choice.
  */
-node* build_kdtree_rec(vector<point>& xpoints, vector<point>& ypoints,
+node* build_kdtree_rec(vector<point>& points, vector<point>& other_points,
                        int cut_type);
 
 /**

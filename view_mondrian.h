@@ -11,11 +11,13 @@ void draw_points(vector<point> pts);
 
 /**
  * Draws the kdtree
+ * This function is a wrapper for draw_kdtree_rec
  */
 void draw_kdtree(const kdtree& tree);
 
 /**
- * Recursively draws rectangles that represent the kdtree
+ * Recursively draws rectangles that represent the kdtree by computing the top
+ * left (p1) and bottom right (p2) points of the rectangle on the fly
  */
 void draw_kdtree_rec(node* root, point p1, point p2);
 

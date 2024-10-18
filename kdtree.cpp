@@ -48,6 +48,8 @@ node* build_kdtree_rec(vector<point>& points, vector<point>& other_points,
   point median_point = points[median];
   vector<point> other_p1;
   vector<point> other_p2;
+  // putting in the functions in this variable to avoid extra if statements and
+  // repeated code
   bool (*comparator)(const point&, const point&) =
       cut_type == VERTICAL ? leftToRightCmp : bottomToTopCmp;
   for (const auto& p : other_points) {
@@ -64,6 +66,7 @@ node* build_kdtree_rec(vector<point>& points, vector<point>& other_points,
   }
 
   node* root = create_node(median_point, cut_type);
+  // swap the order of the points
   root->left = build_kdtree_rec(other_p1, p1,
                                 cut_type == VERTICAL ? HORIZONTAL : VERTICAL);
   root->right = build_kdtree_rec(other_p2, p2,
