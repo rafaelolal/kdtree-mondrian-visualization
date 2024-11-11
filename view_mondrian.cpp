@@ -265,14 +265,14 @@ void draw_points(vector<point> points) {
     glEnd();
 
     // write coordinates on a slight offset of 2
-    if (SHOW_COORDINATES) {
-      glRasterPos2f(points[i].x + 1, points[i].y + 1);
-      // converted to int because it is less cluttered than having the decimals
-      string coord = "(" + to_string((int)points[i].x) + "," +
-                     to_string((int)points[i].y) + ")";
-      for (char c : coord) {
-        glutBitmapCharacter(GLUT_BITMAP_HELVETICA_10, c);
-      }
-    }
+    // if (SHOW_COORDINATES) {
+    //   glRasterPos2f(points[i].x + 1, points[i].y + 1);
+    //   // converted to int because it is less cluttered than having the
+    //   decimals string coord = "(" + to_string((int)points[i].x) + "," +
+    //                  to_string((int)points[i].y) + ")";
+    //   for (char c : coord) {
+    //     glutBitmapCharacter(GLUT_BITMAP_HELVETICA_10, c);
+    //   }
+    // }
   }
 }
